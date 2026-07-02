@@ -1,0 +1,21 @@
+# إعدادات البوت على Koyeb
+# هذا الملف مرجع للإعدادات التي تدخلها يدوياً في dashboard Koyeb
+
+[app]
+name = "discord-bot"
+type = "worker"          # worker وليس web — البوت ما يحتاج HTTP
+
+[build]
+builder = "buildpack"    # Koyeb يكتشف Python تلقائياً من requirements.txt
+python_version = "3.11"
+
+[run]
+command = "python bot.py"
+
+[resources]
+instance_type = "free"
+regions = ["fra"]        # Frankfurt — أقرب منطقة مجانية
+
+[env]
+# أضف هذا المتغير في Koyeb Dashboard ← Environment Variables
+# DISCORD_TOKEN = توكن البوت من Discord Developer Portal
